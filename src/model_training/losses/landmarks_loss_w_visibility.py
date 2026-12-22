@@ -10,7 +10,7 @@ losses = {"l1": nn.L1Loss, "l2": nn.MSELoss, "smooth_l1": nn.SmoothL1Loss}
 class LandmarksLossWVisibility(nn.Module):
     def __init__(self, criterion):
         super().__init__()
-        if criterion not in losses.keys():
+        if criterion not in list(losses.keys()):
             raise ValueError(f"Unsupported discrepancy loss type {criterion}")
         self.criterion = losses[criterion]()
 

@@ -48,9 +48,9 @@ class FaceMeshPredictor:
         pred_3dmm = x[OUTPUT_3DMM_PARAMS]
         pred_3dmm = pred_3dmm.detach().cpu()
 
-        if OUTPUT_2D_LANDMARKS in x.keys():
+        if OUTPUT_2D_LANDMARKS in list(x.keys()):
             pred_landmarks = x[OUTPUT_2D_LANDMARKS].detach().cpu().numpy() * 256.0
-        elif OUTPUT_LANDMARKS_HEATMAP in x.keys():
+        elif OUTPUT_LANDMARKS_HEATMAP in list(x.keys()):
             pred_heatmap = x[OUTPUT_LANDMARKS_HEATMAP]
             # yx to xy
             pred_landmarks = unravel_index(torch.sigmoid(pred_heatmap).detach()).flip(-1)[0].cpu().numpy()
@@ -123,7 +123,7 @@ class FaceMeshPredictor:
     @staticmethod
     def find_3dmm_idx(key: str, consts: Dict[str, int]) -> int:
         idx = 0
-        for k, v in consts.items():
+        for k, v in list(consts.items()):
             if k != key:
                 idx += v
             else:
@@ -133,7 +133,7 @@ class FaceMeshPredictor:
     def postprocess(self, x: Tuple[torch.Tensor, torch.Tensor], cache: Dict[str, Any], *kw: Any) -> Dict[str, Any]:
         output = self._parse_output(x)
         predictions = self._get_predictions(output, cache)
-        if "points" in predictions.keys():
+        if "points" in list(predictions.keys()):
             predictions["points"] = np.reshape(predictions["points"], (-1, 2))
         return predictions
 

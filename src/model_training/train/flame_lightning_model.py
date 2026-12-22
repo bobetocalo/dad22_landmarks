@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -54,7 +54,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
         self.images_log_freq = config.get("images_log_freq", 100)
 
         self.flame_indices = {}
-        for key, value in config["train"]["flame_indices"]["files"].items():
+        for key, value in list(config["train"]["flame_indices"]["files"].items()):
             self.flame_indices[key] = np.load(os.path.join(config["train"]["flame_indices"]["folder"], value))
 
         self._img_size = self.config["model"]["model_config"]["img_size"]
@@ -122,7 +122,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
 
         elif isinstance(loss, dict):
             total_loss = 0
-            for k, v in loss.items():
+            for k, v in list(loss.items()):
                 total_loss = total_loss + v
 
             return total_loss, loss
@@ -285,7 +285,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
         )
 
     def _get_keypoints_2d(self, outputs: Dict[str, torch.Tensor]) -> torch.Tensor:
-        if OUTPUT_2D_LANDMARKS in outputs.keys():
+        if OUTPUT_2D_LANDMARKS in list(outputs.keys()):
             return outputs[OUTPUT_2D_LANDMARKS] * self._img_size
         return float(self.stride) * unravel_index(outputs[OUTPUT_LANDMARKS_HEATMAP]).flip(-1)
 
@@ -294,7 +294,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
         outputs = self.forward(images)
         total_loss, loss_dict = self.criterion(outputs, targets, self.epoch_num)
 
-        process_2d_branch = OUTPUT_2D_LANDMARKS in outputs.keys() or OUTPUT_LANDMARKS_HEATMAP in outputs.keys()
+        process_2d_branch = OUTPUT_2D_LANDMARKS in list(outputs.keys()) or OUTPUT_LANDMARKS_HEATMAP in list(outputs.keys())
 
         if process_2d_branch:
             self.log(
@@ -311,7 +311,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
                 targets[TARGET_2D_LANDMARKS] * targets[TARGET_2D_LANDMARKS_PRESENCE][..., None] * self._img_size
             )
             metrics_2d = self.metrics_2d(outputs_2d, {"keypoints": targets_2d, "bboxes": targets[INPUT_BBOX_KEY]})
-            for metric_name, metric_value in metrics_2d.items():
+            for metric_name, metric_value in list(metrics_2d.items()):
                 self.log(
                     f"{loader_name}/metrics/{metric_name}",
                     metric_value,
@@ -326,7 +326,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
             reprojected_pred, {"keypoints": reprojected_gt, "bboxes": targets[INPUT_BBOX_KEY]}
         )
 
-        for metric_name, metric_value in reprojected_metrics.items():
+        for metric_name, metric_value in list(reprojected_metrics.items()):
             self.log(
                 f"{loader_name}/metrics/{metric_name}",
                 metric_value,
@@ -343,7 +343,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
             },
         )
 
-        for metric_name, metric_value in metrics_3d.items():
+        for metric_name, metric_value in list(metrics_3d.items()):
             self.log(
                 f"{loader_name}/metrics/{metric_name}",
                 metric_value,
@@ -354,7 +354,7 @@ class FlameLightningModel(pl.LightningModule, KeypointsDataMixin, KeypointsVisua
         self.log(f"{loader_name}/loss", total_loss, prog_bar=True, sync_dist=self.use_ddp)
         if len(loss_dict):
             self.log_dict(
-                dictionary=dict((f"{loader_name}/" + k, v) for k, v in loss_dict.items()),
+                dictionary=dict((f"{loader_name}/" + k, v) for k, v in list(loss_dict.items())),
                 prog_bar=True,
                 sync_dist=self.use_ddp,
             )

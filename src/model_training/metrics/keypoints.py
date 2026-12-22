@@ -11,7 +11,7 @@ __all__ = ["FailureRate", "KeypointsNME"]
 def metrics_w_bbox_wrapper(
     outputs: Tensor, gts: Union[Tensor, Dict[str, Tensor]], function: Callable, *args: Any, **kwargs: Any
 ) -> Tensor:
-    gt_bboxes = gts["bboxes"] if "bboxes" in gts.keys() else None
+    gt_bboxes = gts["bboxes"] if "bboxes" in list(gts.keys()) else None
     gt_keypoints = gts["keypoints"]
     return function(outputs, gt_keypoints, gt_bboxes, *args, **kwargs)
 

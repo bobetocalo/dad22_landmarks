@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -115,7 +115,7 @@ def get_scheduler(optimizer: pytorch_optim.Optimizer, scheduler_config: Dict[str
         scheduler_config.pop("warmup_steps")  # Remove warmup_steps when instantiating scheduler instance
 
     scheduler: lr_scheduler._LRScheduler
-    if "_target_" in scheduler_config.keys():
+    if "_target_" in list(scheduler_config.keys()):
         scheduler = instantiate(scheduler_config, optimizer=optimizer)
     else:
         scheduler_name = scheduler_config.pop("name")

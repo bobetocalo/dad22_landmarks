@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -37,6 +37,6 @@ def get_optimizer(model: nn.Module, optimizer_config: Dict[str, Any]) -> pytorch
     else:
         optimizer_cls = optim.get(optimizer_name)
 
-    parameters: List[nn.Parameter] = list(filter(lambda x: x[1].requires_grad, model.parameters()))
+    parameters: List[nn.Parameter] = list([x for x in model.parameters() if x[1].requires_grad])
     optimizer: pytorch_optim.Optimizer = optimizer_cls(parameters)
     return optimizer

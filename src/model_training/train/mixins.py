@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -25,7 +25,7 @@ class KeypointsDataMixin:
         inputs = any2device(data[self.input_key], self.device)
         targets = {
             key: value
-            for key, value in data.items()
+            for key, value in list(data.items())
             if key
             in [
                 TARGET_2D_LANDMARKS,
@@ -36,7 +36,7 @@ class KeypointsDataMixin:
                 INPUT_BBOX_KEY,
             ]
         }
-        for key, gt_map in targets.items():
+        for key, gt_map in list(targets.items()):
             if isinstance(gt_map, np.ndarray):
                 torch.from_numpy(gt_map)
             gt_map = any2device(gt_map, self.device)
@@ -54,7 +54,7 @@ class KeypointsVisualizationMixin:
         score: float,
         max_images: Optional[int] = None,
     ) -> np.ndarray:
-        process_2d_branch = OUTPUT_2D_LANDMARKS in outputs.keys() or OUTPUT_LANDMARKS_HEATMAP in outputs.keys()
+        process_2d_branch = OUTPUT_2D_LANDMARKS in list(outputs.keys()) or OUTPUT_LANDMARKS_HEATMAP in list(outputs.keys())
         flame_params = outputs[OUTPUT_3DMM_PARAMS].detach()
         if process_2d_branch:
             heatmaps = outputs[OUTPUT_LANDMARKS_HEATMAP].detach()
@@ -72,7 +72,7 @@ class KeypointsVisualizationMixin:
             input_img = rgb_image_from_tensor(images[idx][:3]).copy()
             visual_2d = None
             if process_2d_branch:
-                if OUTPUT_2D_LANDMARKS in outputs.keys():
+                if OUTPUT_2D_LANDMARKS in list(outputs.keys()):
                     visual_2d = self.get_regressed_visuals(
                         input_img, outputs[OUTPUT_2D_LANDMARKS].detach()[idx], inputs[TARGET_2D_LANDMARKS].detach()[idx]
                     )

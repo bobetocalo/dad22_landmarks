@@ -7,7 +7,7 @@ from .base import BaseCallback
 class EarlyStoppingCallback(EarlyStopping, BaseCallback):
     @classmethod
     def from_config(cls, config: Dict[str, Any]) -> Optional[BaseCallback]:
-        if "early_stopping" not in config.keys():
+        if "early_stopping" not in list(config.keys()):
             return None
         return cls(
             monitor=config.get("metric_to_monitor", "valid/loss"),

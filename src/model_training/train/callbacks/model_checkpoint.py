@@ -36,7 +36,7 @@ class ModelCheckpointCallback(ModelCheckpoint, BaseCallback):
 
     @classmethod
     def from_config(cls, config: Dict[str, Any]) -> Optional["ModelCheckpointCallback"]:
-        if "experiment" not in config.keys():
+        if "experiment" not in list(config.keys()):
             return None
         monitor_key = config.get("metric_to_monitor", "valid/loss")
         return cls(

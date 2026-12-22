@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -16,7 +16,7 @@ losses = {"l1": nn.L1Loss, "l2": nn.MSELoss, "smooth_l1": nn.SmoothL1Loss}
 class ReprojectionLoss(nn.Module):
     def __init__(self, criterion, batch_size, consts, img_size, weights_and_indices):
         super().__init__()
-        if criterion not in losses.keys():
+        if criterion not in list(losses.keys()):
             raise ValueError(f"Unsupported discrepancy loss type {criterion}")
         self.criterion = losses[criterion]()
         self.weights, self.indices = indices_reweighing(weights_and_indices)

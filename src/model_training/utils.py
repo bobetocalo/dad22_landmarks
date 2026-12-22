@@ -98,7 +98,7 @@ def load_indices_from_npy(filepath: str) -> List[int]:
     # Expected to have Ordered Dict here.
     data = np.load(filepath, allow_pickle=True)[()]
     lst = []
-    for value in data.values():
+    for value in list(data.values()):
         lst += list(value)
     return lst
 
@@ -108,8 +108,8 @@ def indices_reweighing(weights_and_indices: Dict[str, Any]) -> Tuple[List, List]
     weights = []
     indices = []
 
-    for key, value in weights_and_indices["flame_indices"]["files"].items():
-        if key in weights_dict.keys():
+    for key, value in list(weights_and_indices["flame_indices"]["files"].items()):
+        if key in list(weights_dict.keys()):
             indices.append(np.load(os.path.join(weights_and_indices["flame_indices"]["folder"], value)))
             weights.append(weights_dict[key])
     return weights, indices

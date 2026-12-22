@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -24,7 +24,7 @@ class Vertices3DLoss(nn.Module):
         weights_and_indices,
     ):
         super().__init__()
-        if criterion not in losses.keys():
+        if criterion not in list(losses.keys()):
             raise ValueError(f"Unsupported discrepancy loss type {criterion}")
         self.criterion = losses[criterion]()
         self.head_mesh = HeadMesh(flame_config=consts, batch_size=batch_size)

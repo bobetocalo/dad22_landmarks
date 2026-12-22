@@ -37,7 +37,7 @@ logger = create_logger(__name__)
 
 def collate_skip_none(batch: Any) -> Any:
     len_batch = len(batch)
-    batch = list(filter(lambda x: x is not None, batch))
+    batch = list([x for x in batch if x is not None])
     if len_batch > len(batch):
         diff = len_batch - len(batch)
         batch = batch + batch[:diff]
@@ -86,7 +86,7 @@ class FlameDataset(Dataset):
 
     def _convert_images_to_tensors(self, item_data: Dict[str, Any]) -> Dict[str, Any]:
         if item_data is not None:
-            for key, item in item_data.items():
+            for key, item in list(item_data.items()):
                 if isinstance(item, np.ndarray) and key in self.tensor_keys:
                     item_data[key] = pt_utils.image_to_tensor(item.astype("float32"))
         return item_data

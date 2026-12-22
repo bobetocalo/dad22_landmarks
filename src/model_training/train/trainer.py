@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -29,7 +29,7 @@ class DAD3DTrainer:
 
         if test_fn is not None:
             metrics = self.evaluate(self.trainer, test_fn)
-            for metric_name, score in metrics.items():
+            for metric_name, score in list(metrics.items()):
                 self.logger.info(f"{metric_name} - {score}")
 
         try:

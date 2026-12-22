@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -17,10 +17,10 @@ logger = create_logger(__file__)
 
 
 def _init_logger(config: Dict[str, Any]) -> List[LightningLoggerBase]:
-    if "experiment" not in config.keys():
+    if "experiment" not in list(config.keys()):
         return []
     experiment_dir = os.path.join(config["experiment"]["folder"], config["experiment"]["name"])
-    version_tag = config["experiment"]["version"] if "version" in config["experiment"].keys() else 0
+    version_tag = config["experiment"]["version"] if "version" in list(config["experiment"].keys()) else 0
     tt_logger = TensorBoardLogger(
         save_dir=os.path.join(experiment_dir, "logs"),
         version=version_tag,
@@ -94,12 +94,12 @@ def any2device(value: Any, device: Device) -> Any:
         Same structure as value, but all tensors moved to specified device
     """
     if isinstance(value, dict):
-        return {k: any2device(v, device) for k, v in value.items()}
+        return {k: any2device(v, device) for k, v in list(value.items())}
     elif isinstance(value, (tuple, list)):
         return [any2device(v, device) for v in value]
     elif torch.is_tensor(value):
         return value.to(device, non_blocking=True)
     elif isinstance(value, (np.ndarray, np.void)) and value.dtype.fields is not None:
-        return {k: any2device(value[k], device) for k in value.dtype.fields.keys()}
+        return {k: any2device(value[k], device) for k in list(value.dtype.fields.keys())}
     return value
 

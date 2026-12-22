@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Roberto Valle'
 __email__ = 'roberto.valle@upm.es'
@@ -95,7 +95,7 @@ class Dad22Landmarks(Alignment):
         datasets = [subclass().get_names() for subclass in Database.__subclasses__()]
         idx = [datasets.index(subset) for subset in datasets if self.database in subset]
         parts = Database.__subclasses__()[idx[0]]().get_landmarks()
-        indices = list(itertools.chain.from_iterable(parts.values()))
+        indices = list(itertools.chain.from_iterable(list(parts.values())))
         for img_pred in pred.images:
             # Load image
             image = read_rgb_image(img_pred.filename)
